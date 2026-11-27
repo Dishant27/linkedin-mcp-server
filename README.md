@@ -1,5 +1,23 @@
 # <img src="https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg" alt="LinkedIn Logo" width="32" height="32"> LinkedInMCP: Revolutionizing LinkedIn API Interactions
 
+## Status & limitations
+
+**Short version:** this is an experimental server built on LinkedIn's *official* HTTP APIs. Several tools need LinkedIn products that ordinary developer apps don't get, so with a standard app expect some of them to fail. See [#1](https://github.com/Dishant27/linkedin-mcp-server/issues/1).
+
+| Tool | Status with a standard developer app |
+|------|--------------------------------------|
+| `get-my-profile`, `get-profile` | Depends on the scopes your app was granted and on having a *member* token. Not tested with a standard app. |
+| `get-network-stats` | Same as above. |
+| `search-people` | **Won't work.** `/search/people` is not a documented public endpoint. People search is limited to LinkedIn partner products. |
+| `search-jobs` | Requires partner API access. |
+| `send-message` | Requires messaging API access. |
+
+**Authentication.** The server currently requests an application token with `grant_type=client_credentials` at startup. LinkedIn only enables that flow for approved apps. Otherwise you get `access_denied: This application is not allowed to create application tokens`, and the server exits at startup. The member authorization-code flow is not implemented yet.
+
+**What I haven't verified.** I haven't been able to test any of these tools against a partner-approved LinkedIn account, so the "partner only" notes follow LinkedIn's public docs, not my own test runs.
+
+**Planned next.** Add an authorization-code flow and move at least one tool to a documented endpoint. Until then, treat this repo as a starting point, not a drop-in LinkedIn integration.
+
 ## 🚀 Comprehensive Setup Guide
 
 ### Prerequisites
